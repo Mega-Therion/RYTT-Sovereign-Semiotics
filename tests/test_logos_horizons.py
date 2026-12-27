@@ -366,4 +366,4 @@ def test_horizon3_cli_mcp_and_static_hud_audit(tmp_path: Path):
         timeout=30,
     )
     assert audit_proc.returncode == 0, audit_proc.stdout + audit_proc.stderr
-    assert "4 routes" in audit_proc.stdout
+    assert "5 routes" in audit_proc.stdout
