@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: /sitemap.xml
+Sitemap: https://rytt-sovereign-semiotics.vercel.app/sitemap.xml
