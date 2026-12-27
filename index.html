@@ -5,16 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="RYTT Sovereign Semiotics — a formal, lossless semiotic grammar mapping language into radial glyph chords, native tokens, and reversible geometric invariants.">
   <meta name="theme-color" content="#060a12">
-  <link rel="canonical" href="/">
+  <link rel="canonical" href="https://rytt-sovereign-semiotics.vercel.app/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rytt-sovereign-semiotics.vercel.app/">
   <meta property="og:title" content="RYTT Sovereign Semiotics">
   <meta property="og:description" content="A lossless geometric grammar with dual-plane glyphs, formal verification, and interactive renderers.">
-  <meta property="og:image" content="/assets/social_preview.png">
+  <meta property="og:image" content="https://rytt-sovereign-semiotics.vercel.app/assets/social_preview.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RYTT Sovereign Semiotics">
+  <meta name="twitter:description" content="A lossless geometric grammar with dual-plane glyphs, formal verification, and interactive renderers.">
+  <meta name="twitter:image" content="https://rytt-sovereign-semiotics.vercel.app/assets/social_preview.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <noscript><style>[data-reveal]{opacity:1 !important;transform:none !important;}</style></noscript>
   <title>RYTT Sovereign Semiotics | Reversible Geometric Language</title>
   <script type="application/ld+json">
   {
@@ -314,6 +319,7 @@
   const N_E = GLYPHS_E.length;
   const R_OUTER = 195, R_INNER = 115;
 
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let t = 0;
   function draw(){
     ctx.clearRect(0,0,W,H);
@@ -376,7 +382,7 @@
     ctx.restore();
 
     t += 0.012;
-    requestAnimationFrame(draw);
+    if (!reducedMotion) requestAnimationFrame(draw);
   }
   draw();
 })();
