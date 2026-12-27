@@ -18,7 +18,7 @@ jobs:
   # Those import Mathlib and do not compile. Adding them here
   # would only make CI permanently red without proving anything new.
   lean-standalone:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64]
     steps:
       - uses: actions/checkout@v4
 
@@ -57,7 +57,7 @@ jobs:
           echo "RYTT_standalone.lean: compiled clean, compiler reports no sorry"
 
   test:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64]
     strategy:
       matrix:
         python-version: ["3.10", "3.11", "3.12"]
