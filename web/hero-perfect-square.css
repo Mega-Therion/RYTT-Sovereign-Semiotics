@@ -1,0 +1,582 @@
+/* =============================================================
+   RYTT HERO02 — The Perfect Square Showcase Hero
+   Quiet museum-grade typographic & geometric sculpture.
+   Self-hosted fonts only (Instrument Serif, Geist, Geist Mono).
+   Zero external requests. Discrete states only.
+   ============================================================= */
+
+.hero-ps {
+  --hps-bg: #0d1016;
+  --hps-plate: #12161f;
+  --hps-plate-inset: #0b0e14;
+  --hps-ink: #ede6d6;
+  --hps-muted: #b6ad9c;
+  --hps-faint: #7d776b;
+  --hps-line: rgba(237, 230, 214, 0.14);
+  --hps-line-strong: rgba(237, 230, 214, 0.3);
+  --hps-blueprint: #6bb4ce;
+  --hps-blueprint-soft: rgba(107, 180, 206, 0.16);
+  --hps-sienna: #e08256;
+  --hps-sienna-soft: rgba(224, 130, 86, 0.16);
+  --hps-badge-v-bg: #6bb4ce;
+  --hps-badge-v-fg: #0d1216;
+  --hps-badge-i-bg: #232833;
+  --hps-badge-i-fg: #ede6d6;
+  --hps-badge-s-bg: #e08256;
+  --hps-badge-s-fg: #14110d;
+  --hps-btn-bg: #ede6d6;
+  --hps-btn-fg: #12100d;
+  --hps-focus: #6bb4ce;
+
+  position: relative;
+  margin-top: clamp(0.85rem, 1.8vw, 1.35rem);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  padding: clamp(1.25rem, 2.4vw, 1.85rem) clamp(1.25rem, 3vw, 2.4rem);
+  background: var(--hps-bg);
+  color: var(--hps-ink);
+  border: 1px solid var(--hps-line);
+  border-radius: 4px;
+}
+
+.hero-ps[data-hero-surface="paper"] {
+  --hps-bg: #f7f2e7;
+  --hps-plate: #efe8d8;
+  --hps-plate-inset: #f9f5ec;
+  --hps-ink: #1a1712;
+  --hps-muted: #51493d;
+  --hps-faint: #6c6355;
+  --hps-line: #d4cab4;
+  --hps-line-strong: #9f9279;
+  --hps-blueprint: #1e4453;
+  --hps-blueprint-soft: rgba(30, 68, 83, 0.13);
+  --hps-sienna: #9a411e;
+  --hps-sienna-soft: rgba(154, 65, 30, 0.13);
+  --hps-badge-v-bg: #1e4453;
+  --hps-badge-v-fg: #f7f2e7;
+  --hps-badge-i-bg: #e4dcc8;
+  --hps-badge-i-fg: #1a1712;
+  --hps-badge-s-bg: #9a411e;
+  --hps-badge-s-fg: #f7f2e7;
+  --hps-btn-bg: #1a1712;
+  --hps-btn-fg: #f7f2e7;
+  --hps-focus: #1e4453;
+}
+
+.hero-ps :focus-visible {
+  outline: 2px solid var(--hps-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---- Top archival plate bar ---- */
+.hero-ps-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: clamp(1.1rem, 2vw, 1.5rem);
+  border-bottom: 1px solid var(--hps-line);
+}
+
+.hero-ps-plate-id {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hps-muted);
+}
+
+.hero-ps-topbar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.hero-ps-surface-btn {
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--hps-line-strong);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--hps-ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.hero-ps-surface-btn:hover {
+  border-color: var(--hps-blueprint);
+  background: var(--hps-blueprint-soft);
+}
+
+/* Plain geometric fallback seal placeholder (no real רωy asset in repo) */
+.hero-ps-seal-placeholder {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.55rem 0.25rem 0.35rem;
+  border: 1px dashed var(--hps-line-strong);
+  border-radius: 3px;
+  color: var(--hps-muted);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-ps-seal-svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  stroke: var(--hps-muted);
+  fill: none;
+}
+
+/* ---- Main two-column museum composition ---- */
+.hero-ps-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(300px, 1.06fr);
+  gap: clamp(1.75rem, 4.5vw, 3.75rem);
+  align-items: start;
+}
+
+/* ---- Left editorial & epistemic ledger ---- */
+.hero-ps-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  min-width: 0;
+}
+
+.hero-ps-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.85rem, 5vw, 4.4rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  color: var(--hps-ink);
+}
+
+.hero-ps-title em {
+  color: var(--hps-sienna);
+  font-style: italic;
+}
+
+.hero-ps-lede {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.2vw, 1.06rem);
+  line-height: 1.65;
+  color: var(--hps-muted);
+  max-width: 52ch;
+}
+
+/* Epistemic badges */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.48rem;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.hero-badge-verbatim {
+  background: var(--hps-badge-v-bg);
+  color: var(--hps-badge-v-fg);
+}
+
+.hero-badge-interp {
+  background: var(--hps-badge-i-bg);
+  color: var(--hps-badge-i-fg);
+  border: 1px solid var(--hps-line-strong);
+}
+
+.hero-badge-spec {
+  background: var(--hps-badge-s-bg);
+  color: var(--hps-badge-s-fg);
+}
+
+.hero-ps-ledger {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--hps-line);
+  border-bottom: 1px solid var(--hps-line);
+}
+
+.hero-ps-ledger li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--hps-ink);
+}
+
+.hero-ps-ledger-text {
+  color: var(--hps-muted);
+}
+
+.hero-ps-eq {
+  font-family: var(--font-mono);
+  color: var(--hps-ink);
+  font-weight: 600;
+}
+
+/* Discrete state specimen box */
+.hero-ps-readout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+  padding: 0.9rem 1rem;
+  background: var(--hps-plate);
+  border: 1px solid var(--hps-line);
+  border-radius: 3px;
+}
+
+.hero-ps-readout-full {
+  grid-column: 1 / -1;
+}
+
+.hero-ps-readout-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hps-muted);
+  margin-bottom: 0.2rem;
+}
+
+.hero-ps-token {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--hps-blueprint);
+  word-break: break-all;
+}
+
+.hero-ps-value {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--hps-ink);
+}
+
+/* Actions */
+.hero-ps-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.hero-ps-btn-primary,
+.hero-ps-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.6rem 1.15rem;
+  border-radius: 3px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 160ms ease, background-color 160ms ease, opacity 160ms ease;
+}
+
+.hero-ps-btn-primary {
+  background: var(--hps-btn-bg);
+  color: var(--hps-btn-fg);
+  border: 1px solid var(--hps-btn-bg);
+}
+
+.hero-ps-btn-primary:hover {
+  opacity: 0.9;
+}
+
+.hero-ps-btn-secondary {
+  background: transparent;
+  color: var(--hps-ink);
+  border: 1px solid var(--hps-line-strong);
+}
+
+.hero-ps-btn-secondary:hover {
+  border-color: var(--hps-blueprint);
+  background: var(--hps-blueprint-soft);
+}
+
+.hero-ps-maxim-note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: var(--hps-muted);
+}
+
+/* ---- Right sculptural Perfect Square plate ---- */
+.hero-ps-plate {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: clamp(0.9rem, 1.8vw, 1.25rem);
+  background: var(--hps-plate);
+  border: 1px solid var(--hps-line);
+  border-radius: 3px;
+  min-width: 0;
+}
+
+.hero-ps-plate-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.hero-ps-plate-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hps-ink);
+}
+
+/* SVG stage */
+.hero-ps-svg-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 356px;
+  margin-inline: auto;
+  background: var(--hps-plate-inset);
+  border: 1px solid var(--hps-line);
+  border-radius: 2px;
+  padding: 0.5rem;
+}
+
+.hero-ps-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hps-reg-tick {
+  stroke: var(--hps-line-strong);
+  stroke-width: 1;
+}
+
+.hps-outer-frame {
+  fill: none;
+  stroke: var(--hps-line-strong);
+  stroke-width: 1.25;
+}
+
+.hps-inner-frame {
+  fill: none;
+  stroke: var(--hps-line);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.hps-axis-label {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  fill: var(--hps-muted);
+}
+
+.hps-cell {
+  fill: transparent;
+  stroke: var(--hps-line);
+  stroke-width: 1;
+  transition: fill 160ms ease, stroke 160ms ease;
+}
+
+.hps-cell[data-active="true"] {
+  fill: var(--hps-blueprint-soft);
+  stroke: var(--hps-blueprint);
+  stroke-width: 1.75;
+}
+
+.hps-chord {
+  stroke: var(--hps-sienna);
+  stroke-width: 1.5;
+  stroke-opacity: 0;
+  transition: stroke-opacity 160ms ease;
+}
+
+.hps-chord[data-active="true"] {
+  stroke-opacity: 0.85;
+}
+
+.hps-center-cross {
+  stroke: var(--hps-line-strong);
+  stroke-width: 1;
+}
+
+.hps-center-diamond {
+  fill: var(--hps-plate-inset);
+  stroke: var(--hps-blueprint);
+  stroke-width: 1.4;
+  transition: fill 160ms ease, stroke 160ms ease;
+}
+
+.hps-center-diamond[data-hinge="true"] {
+  fill: var(--hps-sienna);
+  stroke: var(--hps-sienna);
+}
+
+.hps-corner-node {
+  cursor: pointer;
+}
+
+.hps-corner-box {
+  fill: var(--hps-plate);
+  stroke: var(--hps-line-strong);
+  stroke-width: 1.4;
+  transition: fill 160ms ease, stroke 160ms ease;
+}
+
+.hps-corner-node[aria-pressed="true"] .hps-corner-box {
+  fill: var(--hps-sienna);
+  stroke: var(--hps-sienna);
+}
+
+.hps-corner-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--hps-ink);
+  pointer-events: none;
+}
+
+.hps-corner-node[aria-pressed="true"] .hps-corner-label {
+  fill: var(--hps-badge-s-fg);
+}
+
+/* Discrete control deck */
+.hero-ps-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.hero-ps-ctrl-row {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.hero-ps-ctrl-row-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.hero-ps-ctrl-row-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.hero-ps-ctrl-btn {
+  min-height: 44px;
+  padding: 0.45rem 0.5rem;
+  border: 1px solid var(--hps-line-strong);
+  border-radius: 3px;
+  background: var(--hps-plate-inset);
+  color: var(--hps-ink);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.hero-ps-ctrl-btn:hover {
+  border-color: var(--hps-blueprint);
+}
+
+.hero-ps-ctrl-btn[aria-pressed="true"] {
+  background: var(--hps-blueprint);
+  border-color: var(--hps-blueprint);
+  color: var(--hps-badge-v-fg);
+}
+
+.hero-ps-ctrl-btn[data-hero-corner][aria-pressed="true"] {
+  background: var(--hps-sienna);
+  border-color: var(--hps-sienna);
+  color: var(--hps-badge-s-fg);
+}
+
+.hero-ps-ctrl-caption {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--hps-muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 920px) {
+  .hero-ps-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-ps-plate {
+    order: -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-ps {
+    padding: 1.15rem;
+  }
+  .hero-ps-readout {
+    grid-template-columns: 1fr;
+  }
+  .hero-ps-topbar-right {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .hero-ps-surface-btn {
+    white-space: nowrap;
+    font-size: 0.66rem;
+    padding: 0.45rem 0.65rem;
+  }
+  .hero-ps-seal-placeholder {
+    white-space: nowrap;
+    font-size: 0.62rem;
+    padding: 0.25rem 0.45rem 0.25rem 0.3rem;
+  }
+  .hero-ps-ctrl-btn {
+    font-size: 0.68rem;
+    padding: 0.45rem 0.25rem;
+  }
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-ps *,
+  .hero-ps *::before,
+  .hero-ps *::after {
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+  }
+}
