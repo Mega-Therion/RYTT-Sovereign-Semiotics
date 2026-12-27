@@ -20,6 +20,8 @@
   <link rel="preload" href="/fonts/web/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/web/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/web/hero-perfect-square.css">
+  <script src="/web/hero-perfect-square.js" defer></script>
   <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
   <title>RYTT Sovereign Semiotics | Reversible Geometric Language</title>
   <script type="application/ld+json">
@@ -57,33 +59,164 @@
 
 <main id="main">
 
-  <!-- HERO -->
-  <section class="hero shell" aria-labelledby="hero-title">
-    <div class="hero-copy" data-reveal>
-      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>
-        Formal semiotics &middot; dual-plane geometry &middot; lossless by design
-      </p>
-      <h1 id="hero-title">Language that
-        <em>returns</em><br>to itself.
-      </h1>
-      <p class="hero-lede">
-        RYTT maps language into geometric glyph primitives and compound chords,
-        preserving casing as spatial state while keeping the original text
-        exactly recoverable &mdash; byte for byte.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#playground">Try the playground</a>
-        <a class="btn btn-secondary" href="/renderers/glyph_atlas.html">Open the glyph atlas ↗</a>
-      </div>
-      <div class="proof-line">
-        <span class="eq">D(C(S)) &equiv; S</span>
-        <span>Lossless reconstruction is the invariant.</span>
+  <!-- HERO02: THE PERFECT SQUARE SHOWCASE HERO -->
+  <section id="hero-perfect-square" class="hero-ps shell" data-hero-surface="darkroom" aria-labelledby="hero-title">
+    <div class="hero-ps-topbar">
+      <span class="hero-ps-plate-id">Plate I &middot; RYTT Sovereign Semiotics &middot; Discrete States Only</span>
+      <div class="hero-ps-topbar-right">
+        <button type="button" id="hero-surface-toggle" class="hero-ps-surface-btn" aria-pressed="false" aria-label="Toggle archival Paper or Darkroom surface">Surface: Darkroom</button>
+        <!-- FALLBACK SEAL PLACEHOLDER: real רωy seal asset not present in repo; plain geometric placeholder only, never presented as a real seal -->
+        <span class="hero-ps-seal-placeholder" data-seal-status="placeholder" title="Geometric seal placeholder (real seal asset unavailable in repo)">
+          <svg class="hero-ps-seal-svg" viewBox="0 0 28 28" role="img" aria-label="Geometric seal placeholder (real seal asset unavailable in repo)">
+            <circle cx="14" cy="14" r="11.5" stroke-width="1"></circle>
+            <circle cx="14" cy="14" r="7.5" stroke-width="0.9"></circle>
+            <rect x="10.25" y="10.25" width="7.5" height="7.5" stroke-width="0.9"></rect>
+          </svg>
+          <span>Seal placeholder</span>
+        </span>
       </div>
     </div>
-    <div class="hero-art" aria-label="Animated RYTT glyph matrix">
-      <div class="glyph-canvas-wrap">
-        <canvas id="hero-canvas" width="540" height="540"
-          aria-label="Rotating radial RYTT glyph primitives, cyan Ground Plane and gold Elevated Plane"></canvas>
+
+    <div class="hero-ps-grid">
+      <div class="hero-ps-copy">
+        <h1 id="hero-title" class="hero-ps-title">The Perfect <em>Square</em></h1>
+        <p class="hero-ps-lede">
+          RYTT maps language into reversible geometric primitives and routes meaning across a discrete four-corner square and 3&times;3 lattice &mdash; literal first, without continuous scores or single-rule collapse.
+        </p>
+
+        <ul class="hero-ps-ledger" aria-label="Epistemic badge ledger">
+          <li>
+            <span class="hero-badge hero-badge-verbatim" data-epistemic="VERBATIM">VERBATIM</span>
+            <span class="hero-ps-ledger-text"><span class="hero-ps-eq">D(C(S)) &equiv; S</span> &mdash; owner-confirmed lossless byte-for-byte round-trip invariant.</span>
+          </li>
+          <li>
+            <span class="hero-badge hero-badge-interp" data-epistemic="INTERPRETATION">INTERPRETATION</span>
+            <span class="hero-ps-ledger-text">Explanatory commentary: discrete corner activation routes states across a 3&times;3 lattice.</span>
+          </li>
+          <li>
+            <span class="hero-badge hero-badge-spec" data-epistemic="SPEC_PROPOSAL">[SPEC PROPOSAL]</span>
+            <span class="hero-ps-ledger-text">Provisional corner &amp; axis mapping (C1&ndash;C4 and horizontal/vertical axes) awaiting owner confirmation.</span>
+          </li>
+        </ul>
+
+        <div class="hero-ps-readout" aria-label="Live discrete state readout">
+          <div class="hero-ps-readout-full">
+            <span class="hero-ps-readout-label">Discrete State Token</span>
+            <code id="hero-ps-token" class="hero-ps-token" aria-live="polite">RYTT1:1010:BOTH:0:0:0</code>
+          </div>
+          <div>
+            <span class="hero-ps-readout-label">Lattice Cell</span>
+            <span id="hero-ps-cell" class="hero-ps-value">W &middot; Mid-Left (-1, 0)</span>
+          </div>
+          <div>
+            <span class="hero-ps-readout-label">Routing State</span>
+            <span id="hero-ps-routing" class="hero-ps-value">Active {C1, C3} (BOTH)</span>
+          </div>
+        </div>
+
+        <div class="hero-ps-actions">
+          <a id="hero-open-instrument" class="hero-ps-btn-primary" href="/web/perfect-square.html?state=RYTT1%3A1010%3ABOTH%3A0%3A0%3A0">Open Full Instrument &rarr;</a>
+          <a class="hero-ps-btn-secondary" href="#playground">Try Compiler</a>
+        </div>
+
+        <p class="hero-ps-maxim-note" data-maxim-status="unconfirmed">
+          Maxim wording unconfirmed &mdash; not hash-locked; no VERBATIM Perfect Square maxim is claimed.
+        </p>
+      </div>
+
+      <div class="hero-ps-plate" aria-label="Interactive Perfect Square sculpture">
+        <div class="hero-ps-plate-head">
+          <h2 class="hero-ps-plate-title">Corner &amp; Axis Mapping &middot; 3&times;3 Discrete Lattice</h2>
+          <span class="hero-badge hero-badge-spec" data-epistemic="SPEC_PROPOSAL">[SPEC PROPOSAL]</span>
+        </div>
+
+        <div class="hero-ps-svg-wrap">
+          <svg class="hero-ps-svg" viewBox="0 0 360 360" role="img" aria-labelledby="hero-svg-title hero-svg-desc">
+            <title id="hero-svg-title">RYTT Perfect Square 3 by 3 discrete lattice sculpture</title>
+            <desc id="hero-svg-desc">Four provisional corner nodes C1 through C4 labelled SPEC PROPOSAL surrounding a 3 by 3 discrete lattice with discrete routing chords and center intersection mark.</desc>
+
+            <!-- Architectural registration ticks -->
+            <line class="hps-reg-tick" x1="180" y1="14" x2="180" y2="28"></line>
+            <line class="hps-reg-tick" x1="180" y1="332" x2="180" y2="346"></line>
+            <line class="hps-reg-tick" x1="14" y1="180" x2="28" y2="180"></line>
+            <line class="hps-reg-tick" x1="332" y1="180" x2="346" y2="180"></line>
+
+            <!-- Provisional axis annotations -->
+            <text class="hps-axis-label" x="180" y="38" text-anchor="middle">NORTH AXIS &middot; [SPEC PROPOSAL]</text>
+            <text class="hps-axis-label" x="180" y="328" text-anchor="middle">SOUTH AXIS &middot; [SPEC PROPOSAL]</text>
+
+            <!-- Outer & inner architectural frames -->
+            <rect class="hps-outer-frame" x="52" y="52" width="256" height="256" rx="2"></rect>
+            <rect class="hps-inner-frame" x="78" y="78" width="204" height="204" rx="1"></rect>
+
+            <!-- 3x3 Discrete Lattice Cells -->
+            <rect class="hps-cell" data-hero-cell="-1,-1" data-active="false" x="86" y="86" width="60" height="60"></rect>
+            <rect class="hps-cell" data-hero-cell="0,-1"  data-active="false" x="150" y="86" width="60" height="60"></rect>
+            <rect class="hps-cell" data-hero-cell="1,-1"  data-active="false" x="214" y="86" width="60" height="60"></rect>
+
+            <rect class="hps-cell" data-hero-cell="-1,0"  data-active="true"  x="86" y="150" width="60" height="60"></rect>
+            <rect class="hps-cell" data-hero-cell="0,0"   data-active="false" x="150" y="150" width="60" height="60"></rect>
+            <rect class="hps-cell" data-hero-cell="1,0"   data-active="false" x="214" y="150" width="60" height="60"></rect>
+
+            <rect class="hps-cell" data-hero-cell="-1,1"  data-active="false" x="86" y="214" width="60" height="60"></rect>
+            <rect class="hps-cell" data-hero-cell="0,1"   data-active="false" x="150" y="214" width="60" height="60"></rect>
+            <rect class="hps-cell" data-hero-cell="1,1"   data-active="false" x="214" y="214" width="60" height="60"></rect>
+
+            <!-- Discrete routing chords (active only when both endpoints are active) -->
+            <line class="hps-chord" data-hero-chord="C1-C2" data-active="false" x1="52" y1="52" x2="308" y2="52"></line>
+            <line class="hps-chord" data-hero-chord="C2-C4" data-active="false" x1="308" y1="52" x2="308" y2="308"></line>
+            <line class="hps-chord" data-hero-chord="C4-C3" data-active="false" x1="308" y1="308" x2="52" y2="308"></line>
+            <line class="hps-chord" data-hero-chord="C3-C1" data-active="true"  x1="52" y1="308" x2="52" y2="52"></line>
+            <line class="hps-chord" data-hero-chord="C1-C4" data-active="false" x1="52" y1="52" x2="308" y2="308"></line>
+            <line class="hps-chord" data-hero-chord="C2-C3" data-active="false" x1="308" y1="52" x2="52" y2="308"></line>
+
+            <!-- Center intersection reticle -->
+            <line class="hps-center-cross" x1="168" y1="180" x2="192" y2="180"></line>
+            <line class="hps-center-cross" x1="180" y1="168" x2="180" y2="192"></line>
+            <polygon class="hps-center-diamond" data-hero-center data-hinge="false" points="180,173 187,180 180,187 173,180"></polygon>
+
+            <!-- Interactive Corner Nodes (C1-C4 provisional [SPEC PROPOSAL]) -->
+            <g class="hps-corner-node" data-hero-svg-corner="C1" role="button" tabindex="0" aria-pressed="true" aria-label="Toggle corner C1 upper-left (SPEC PROPOSAL)">
+              <rect class="hps-corner-box" x="36" y="36" width="32" height="32" rx="2"></rect>
+              <text class="hps-corner-label" x="52" y="56" text-anchor="middle">C1</text>
+            </g>
+            <g class="hps-corner-node" data-hero-svg-corner="C2" role="button" tabindex="0" aria-pressed="false" aria-label="Toggle corner C2 upper-right (SPEC PROPOSAL)">
+              <rect class="hps-corner-box" x="292" y="36" width="32" height="32" rx="2"></rect>
+              <text class="hps-corner-label" x="308" y="56" text-anchor="middle">C2</text>
+            </g>
+            <g class="hps-corner-node" data-hero-svg-corner="C3" role="button" tabindex="0" aria-pressed="true" aria-label="Toggle corner C3 lower-left (SPEC PROPOSAL)">
+              <rect class="hps-corner-box" x="36" y="292" width="32" height="32" rx="2"></rect>
+              <text class="hps-corner-label" x="52" y="312" text-anchor="middle">C3</text>
+            </g>
+            <g class="hps-corner-node" data-hero-svg-corner="C4" role="button" tabindex="0" aria-pressed="false" aria-label="Toggle corner C4 lower-right (SPEC PROPOSAL)">
+              <rect class="hps-corner-box" x="292" y="292" width="32" height="32" rx="2"></rect>
+              <text class="hps-corner-label" x="308" y="312" text-anchor="middle">C4</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="hero-ps-controls" aria-label="Discrete Perfect Square state controls">
+          <div class="hero-ps-ctrl-row hero-ps-ctrl-row-4" role="group" aria-label="Provisional corner toggles (SPEC PROPOSAL)">
+            <button type="button" id="hero-c1" class="hero-ps-ctrl-btn" data-hero-corner="C1" aria-pressed="true" aria-label="Toggle corner C1 (SPEC PROPOSAL)">C1 &middot; NW</button>
+            <button type="button" id="hero-c2" class="hero-ps-ctrl-btn" data-hero-corner="C2" aria-pressed="false" aria-label="Toggle corner C2 (SPEC PROPOSAL)">C2 &middot; NE</button>
+            <button type="button" id="hero-c3" class="hero-ps-ctrl-btn" data-hero-corner="C3" aria-pressed="true" aria-label="Toggle corner C3 (SPEC PROPOSAL)">C3 &middot; SW</button>
+            <button type="button" id="hero-c4" class="hero-ps-ctrl-btn" data-hero-corner="C4" aria-pressed="false" aria-label="Toggle corner C4 (SPEC PROPOSAL)">C4 &middot; SE</button>
+          </div>
+          <div class="hero-ps-ctrl-row hero-ps-ctrl-row-3" role="group" aria-label="Discrete epistemic operator">
+            <button type="button" id="hero-op-both" class="hero-ps-ctrl-btn" data-hero-epistemic="BOTH" aria-pressed="true" aria-label="Set epistemic operator to BOTH">BOTH</button>
+            <button type="button" id="hero-op-either" class="hero-ps-ctrl-btn" data-hero-epistemic="EITHER" aria-pressed="false" aria-label="Set epistemic operator to EITHER">EITHER</button>
+            <button type="button" id="hero-op-neither" class="hero-ps-ctrl-btn" data-hero-epistemic="NEITHER" aria-pressed="false" aria-label="Set epistemic operator to NEITHER">NEITHER</button>
+          </div>
+          <div class="hero-ps-ctrl-row hero-ps-ctrl-row-3" role="group" aria-label="Discrete modifiers">
+            <button type="button" id="hero-mod-reversed" class="hero-ps-ctrl-btn" data-hero-mod="reversed" aria-pressed="false" aria-label="Toggle reversed horizontal axis modifier">Reversed</button>
+            <button type="button" id="hero-mod-gamma" class="hero-ps-ctrl-btn" data-hero-mod="gammaRegister" aria-pressed="false" aria-label="Toggle gamma register modifier">Gamma</button>
+            <button type="button" id="hero-mod-yet" class="hero-ps-ctrl-btn" data-hero-mod="yetHinge" aria-pressed="false" aria-label="Toggle yet-hinge modifier">Yet-hinge</button>
+          </div>
+          <p class="hero-ps-ctrl-caption">
+            <span>Keyboard: Tab, Arrows, Enter/Space</span>
+            <span>384 discrete states &middot; 0 continuous gauges</span>
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -286,124 +419,6 @@
 </footer>
 
 <script>
-/* ============================================================
-   Hero canvas — animated dual-plane glyph ring
-   Ground Plane (cyan) · Elevated Plane (gold)
-   ============================================================ */
-(function(){
-  const canvas = document.getElementById('hero-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const W = canvas.width, H = canvas.height;
-  const CX = W/2, CY = H/2;
-  const TAU = Math.PI * 2;
-
-  // Minimal subset of glyph paths for the ring
-  const GLYPHS_G = [ // Ground plane — cyan
-    t => { ctx.beginPath(); ctx.arc(0,0,7,0,TAU); ctx.stroke(); }, // a
-    t => { ctx.beginPath(); ctx.moveTo(0,-14); ctx.lineTo(0,14); ctx.moveTo(0,0); ctx.lineTo(16,0); ctx.stroke(); }, // b
-    t => { ctx.beginPath(); ctx.moveTo(14,-14); ctx.lineTo(-8,0); ctx.lineTo(14,14); ctx.stroke(); }, // c
-    t => { ctx.beginPath(); ctx.arc(0,0,12,0,TAU); ctx.stroke(); ctx.beginPath(); ctx.arc(0,0,4,0,TAU); ctx.fill(); }, // o
-    t => { ctx.beginPath(); ctx.moveTo(-10,-10); ctx.lineTo(10,10); ctx.moveTo(10,-10); ctx.lineTo(-10,10); ctx.stroke(); }, // x
-    t => { ctx.beginPath(); ctx.moveTo(-10,-10); ctx.lineTo(0,0); ctx.lineTo(10,-10); ctx.moveTo(0,0); ctx.lineTo(0,14); ctx.stroke(); }, // y
-    t => { ctx.beginPath(); ctx.moveTo(-12,12); ctx.arc(0,0,17,0,Math.PI,true); ctx.stroke(); }, // m
-    t => { ctx.beginPath(); ctx.moveTo(-14,-14); ctx.lineTo(14,-14); ctx.moveTo(0,-14); ctx.lineTo(0,14); ctx.stroke(); }, // t
-    t => { ctx.beginPath(); ctx.moveTo(-12,0); ctx.lineTo(12,0); ctx.stroke(); }, // g / —
-    t => { ctx.beginPath(); ctx.arc(0,0,12,-Math.PI/2,Math.PI/2); ctx.stroke(); }, // l
-  ];
-  const GLYPHS_E = [ // Elevated plane — gold
-    t => { ctx.beginPath(); ctx.arc(0,0,10,0,TAU); ctx.stroke(); ctx.beginPath(); ctx.arc(0,0,3,0,TAU); ctx.fill(); }, // O
-    t => { ctx.beginPath(); ctx.arc(0,0,12,0,TAU); ctx.stroke(); ctx.beginPath(); ctx.arc(0,0,5,0,TAU); ctx.stroke(); }, // R (ring+ring)
-    t => { ctx.beginPath(); ctx.moveTo(0,-14); ctx.lineTo(0,14); ctx.moveTo(-14,-14); ctx.lineTo(14,-14); ctx.stroke(); }, // T
-    t => { ctx.beginPath(); ctx.moveTo(-14,0); ctx.lineTo(0,-14); ctx.lineTo(14,0); ctx.lineTo(0,14); ctx.closePath(); ctx.stroke(); }, // F (diamond)
-    t => { ctx.beginPath(); ctx.moveTo(-12,-12); ctx.lineTo(12,12); ctx.moveTo(12,-12); ctx.lineTo(-12,12); ctx.stroke(); }, // X
-    t => { ctx.beginPath(); ctx.moveTo(-14,-14); ctx.lineTo(0,0); ctx.lineTo(14,-14); ctx.moveTo(0,0); ctx.lineTo(0,16); ctx.stroke(); }, // Y
-    t => { ctx.beginPath(); ctx.moveTo(-14,12); ctx.arc(0,0,18,0,Math.PI,true); ctx.stroke(); }, // M
-    t => { ctx.beginPath(); ctx.moveTo(-10,-10); ctx.lineTo(-10,10); ctx.lineTo(10,10); ctx.stroke(); }, // L (frame)
-    t => { ctx.beginPath(); ctx.rect(-12,-12,24,24); ctx.stroke(); }, // K
-    t => { ctx.beginPath(); ctx.moveTo(-14,-14); ctx.lineTo(14,-14); ctx.moveTo(-14,0); ctx.lineTo(14,0); ctx.moveTo(-14,14); ctx.lineTo(14,14); ctx.stroke(); }, // E (three lines)
-  ];
-
-  const N_G = GLYPHS_G.length;
-  const N_E = GLYPHS_E.length;
-  const R_OUTER = 195, R_INNER = 115;
-
-  let t = 0;
-  function draw(){
-    ctx.clearRect(0,0,W,H);
-
-    // Faint orbit rings
-    ctx.save();
-    ctx.strokeStyle = 'rgba(62,232,255,0.07)';
-    ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.arc(CX,CY,R_OUTER,0,TAU); ctx.stroke();
-    ctx.strokeStyle = 'rgba(232,200,124,0.06)';
-    ctx.beginPath(); ctx.arc(CX,CY,R_INNER,0,TAU); ctx.stroke();
-    ctx.restore();
-
-    // Ground ring — cyan
-    for(let i=0;i<N_G;i++){
-      const angle = (TAU * i / N_G) - t * 0.18;
-      const x = CX + R_OUTER * Math.cos(angle);
-      const y = CY + R_OUTER * Math.sin(angle);
-      const alpha = 0.55 + 0.38 * Math.sin(t * 0.7 + i * 0.9);
-      ctx.save();
-      ctx.translate(x,y);
-      ctx.rotate(angle + Math.PI/2);
-      ctx.strokeStyle = `rgba(62,232,255,${alpha})`;
-      ctx.fillStyle   = `rgba(62,232,255,${alpha})`;
-      ctx.lineWidth = 1.5;
-      GLYPHS_G[i](t);
-      ctx.restore();
-    }
-
-    // Elevated ring — gold
-    for(let i=0;i<N_E;i++){
-      const angle = (TAU * i / N_E) + t * 0.11 + Math.PI/N_E;
-      const x = CX + R_INNER * Math.cos(angle);
-      const y = CY + R_INNER * Math.sin(angle);
-      const alpha = 0.5 + 0.35 * Math.sin(t * 0.5 + i * 1.1);
-      ctx.save();
-      ctx.translate(x,y);
-      ctx.rotate(angle + Math.PI/2);
-      ctx.strokeStyle = `rgba(232,200,124,${alpha})`;
-      ctx.fillStyle   = `rgba(232,200,124,${alpha})`;
-      ctx.lineWidth = 1.5;
-      GLYPHS_E[i](t);
-      ctx.restore();
-    }
-
-    // Centre seal
-    ctx.save();
-    ctx.translate(CX,CY);
-    ctx.strokeStyle = 'rgba(62,232,255,0.6)';
-    ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.arc(0,0,28,0,TAU); ctx.stroke();
-    ctx.beginPath(); ctx.arc(0,0,18,0,TAU); ctx.stroke();
-    // R glyph in centre
-    ctx.strokeStyle = 'rgba(62,232,255,0.85)';
-    ctx.lineWidth = 2;
-    ctx.font = 'italic 22px "Instrument Serif", Georgia, serif';
-    ctx.fillStyle = 'rgba(62,232,255,0.85)';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('RY', 0, 1);
-    ctx.restore();
-
-    t += 0.012;
-    if (!reduceMotion.matches) rafId = requestAnimationFrame(draw);
-  }
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let rafId = 0;
-  draw();
-  const onMotionPrefChange = () => {
-    cancelAnimationFrame(rafId);
-    rafId = 0;
-    draw(); // renders one static frame when reduced motion is on, resumes the loop otherwise
-  };
-  if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', onMotionPrefChange);
-  else if (reduceMotion.addListener) reduceMotion.addListener(onMotionPrefChange);
-})();
-
 /* ============================================================
    Scroll reveal
    ============================================================ */
