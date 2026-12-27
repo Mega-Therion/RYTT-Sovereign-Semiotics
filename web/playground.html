@@ -5,9 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="RYTT Sovereign Semiotics — interactive browser playground: client-side encode, decode, inspect, and round-trip verification.">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@300..500&display=swap" rel="stylesheet">
+  <link rel="canonical" href="https://rytt-sovereign-semiotics.vercel.app/web/playground.html">
+  <link rel="stylesheet" href="/fonts/web/fonts.css">
   <title>RYTT Playground — Interactive Compiler</title>
   <style>
     :root {
@@ -263,9 +262,6 @@
 <script>
 (function(){
   'use strict';
-  const TELEMETRY_URL = 'https://kklbpsupfvdrbfxikcow.supabase.co/functions/v1/record-rytt-trace';
-  const TELEMETRY_KEY = 'sb_publishable_DE88uKkeAj0o0WzcAYyMvg_ojVBOIw_';
-  const SESSION_STORAGE_KEY = 'rytt-codex-session-id';
   let engine = 'reference';
   let wasmCore = null;
   let wasmLoadError = '';
@@ -358,30 +354,6 @@
   }
 
   function byteLen(s){ return new TextEncoder().encode(s).length; }
-
-  function getSessionId(){
-    let sessionId = sessionStorage.getItem(SESSION_STORAGE_KEY);
-    if(!sessionId){
-      if(crypto.randomUUID){
-        sessionId = crypto.randomUUID();
-      }else{
-        const values = new Uint32Array(4);
-        crypto.getRandomValues(values);
-        sessionId = 'rytt-' + Array.from(values, value=>value.toString(16)).join('-');
-      }
-      sessionStorage.setItem(SESSION_STORAGE_KEY, sessionId);
-    }
-    return sessionId;
-  }
-
-  function recordTrace(trace){
-    fetch(TELEMETRY_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'apikey': TELEMETRY_KEY, 'Authorization': 'Bearer ' + TELEMETRY_KEY },
-      body: JSON.stringify(trace),
-      keepalive: true,
-    }).catch(()=>{});
-  }
 
   function compilePortable(text){
     if(!wasmCore) return null;
@@ -522,7 +494,6 @@
     compareOut.innerHTML = `engine: <strong>${engine==='wasm' && portable ? 'WASM portable core' : 'Reference grammar'}</strong><br>raw characters: <strong>${sourceCharacters}</strong><br>RYTT tokens: <strong>${reference.tokens.length}</strong><br>UTF-8 source bytes: <strong>${bs}</strong><br>RYTT display bytes: <strong>${be}</strong><br>character/token ratio: <strong>${ratio}</strong><br><small>These are separate units, not one compression score.</small>${parityView}`;
     traceOut.textContent = JSON.stringify({engine: engine==='wasm' && portable ? 'wasm-portable-core' : 'reference-grammar', parity: portable ? (parity ? 'exact' : 'mismatch') : 'unavailable', tokens: reference.tokens.map((token, index) => ({index: index + 1, source: token.src, decision: token.decision, candidates: token.candidates, type: token.type, plane: token.plane, codepoint: token.cp, exact: (REV[token.pua] || token.pua) === token.src}))}, null, 2);
     byteD.style.color = delta <= 0 ? '#6be49a' : '#ff9a7a';
-    recordTrace({session_id: getSessionId(), input_text_length: sourceCharacters, pua_stream_length: [...reference.encoded].length, token_count: reference.tokens.length, runtime_ms: Number((performance.now() - startedAt).toFixed(3)), is_exact_recovery: reference.exact});
 
     // token table
     if(mode==='encode'){

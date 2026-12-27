@@ -4,8 +4,36 @@
    Type: Instrument Serif (display) + Geist (body/mono)
    ============================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@300..500&display=swap');
+/* Self-hosted fonts (SIL Open Font License 1.1) — see fonts/web/OFL-*.txt.
+   Replaces the former Google Fonts @import so pages make no third-party font requests. */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/web/InstrumentSerif-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/web/InstrumentSerif-Italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/web/Geist-Variable.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/web/GeistMono-Variable.woff2') format('woff2');
+}
 
 :root {
   color-scheme: dark;
@@ -432,6 +460,15 @@ h3 {
   transform: translateY(22px);
   transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
 }
+/* No-JS fallback: without scripting, reveal everything instead of leaving it at opacity 0. */
+@media (scripting: none) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 [data-reveal].visible {
   opacity: 1;
   transform: none;
