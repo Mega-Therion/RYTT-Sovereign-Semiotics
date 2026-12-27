@@ -11,6 +11,7 @@ ROUTES = [
     ROOT / "web" / "playground.html",
     ROOT / "web" / "codex.html",
     ROOT / "web" / "logos-hud.html",
+    ROOT / "web" / "perfect-square.html",
 ]
 
 class Audit(HTMLParser):

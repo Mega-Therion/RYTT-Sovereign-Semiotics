@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RYTT Perfect Square — discrete interactive semiotic instrument with explicit VERBATIM, INTERPRETATION, and SPEC PROPOSAL epistemic badges.">
+  <meta name="theme-color" content="#F7F2E7">
+  <link rel="canonical" href="https://rytt-sovereign-semiotics.vercel.app/web/perfect-square.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Perfect Square · RYTT Sovereign Semiotics">
+  <meta property="og:description" content="Discrete interactive semiotic square with URL state tokens, keyboard navigation, and explicit epistemic badging.">
+  <meta property="og:url" content="https://rytt-sovereign-semiotics.vercel.app/web/perfect-square.html">
+  <meta property="og:image" content="https://rytt-sovereign-semiotics.vercel.app/assets/social_preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Perfect Square · RYTT Sovereign Semiotics">
+  <meta name="twitter:description" content="Discrete interactive semiotic square with URL state tokens and explicit epistemic badging.">
+  <meta name="twitter:image" content="https://rytt-sovereign-semiotics.vercel.app/assets/social_preview.png">
+  <link rel="preload" href="/fonts/web/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/web/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/web/fonts.css">
+  <link rel="stylesheet" href="/web/perfect-square.css">
+  <title>The Perfect Square | RYTT Sovereign Semiotics</title>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="ps-header">
+  <div class="shell ps-header-inner">
+    <a class="ps-brand" href="/" aria-label="RYTT Sovereign Semiotics home">
+      <span class="ps-brand-mark" aria-hidden="true">RY</span>
+      <span>RYTT Sovereign Semiotics</span>
+    </a>
+    <nav class="ps-nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/web/playground.html">Playground</a>
+      <a href="/web/codex.html">Codex Studio</a>
+      <a href="/web/perfect-square.html" aria-current="page">Perfect Square</a>
+      <button type="button" id="btn-surface-toggle" class="ps-surface-btn" aria-label="Switch paper or darkroom surface">Surface: Paper</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="shell">
+  <section class="ps-intro" aria-labelledby="ps-title">
+    <p class="ps-eyebrow">Interactive semiotic instrument &middot; discrete states only</p>
+    <h1 id="ps-title">The Perfect Square</h1>
+    <p class="ps-lead">
+      A discrete four-corner square and 3&times;3 lattice for routing meaning across corners without continuous scores or single-rule collapse.
+    </p>
+    <div class="epistemic-legend" aria-label="Epistemic badge key">
+      <span><span class="badge badge-verbatim" data-epistemic="VERBATIM">VERBATIM</span> Owner-confirmed repository text only</span>
+      <span><span class="badge badge-interpretation" data-epistemic="INTERPRETATION">INTERPRETATION</span> Explanatory commentary</span>
+      <span><span class="badge badge-spec" data-epistemic="SPEC_PROPOSAL">[SPEC PROPOSAL]</span> Provisional layout awaiting owner confirmation</span>
+    </div>
+    <noscript>
+      <p class="noscript-note">JavaScript is disabled. The discrete state controls below require JavaScript to update the live token, while the provisional corner table, interpretive notes, and epistemic ledger remain readable in the disclosures below.</p>
+    </noscript>
+  </section>
+
+  <section id="ps-app" class="ps-stage" aria-label="Perfect Square interactive instrument">
+    <!-- Left: Deterministic SVG Square + 2x2 Corner Pad -->
+    <div class="ps-board-card">
+      <div class="ps-card-head">
+        <h2>3&times;3 Discrete Lattice &amp; Corners</h2>
+        <span class="badge badge-spec" data-epistemic="SPEC_PROPOSAL">[SPEC PROPOSAL]</span>
+      </div>
+
+      <div class="ps-svg-wrap">
+        <svg class="ps-svg" viewBox="0 0 320 320" role="img" aria-labelledby="svg-title svg-desc">
+          <title id="svg-title">RYTT Perfect Square 3 by 3 discrete lattice</title>
+          <desc id="svg-desc">Four provisional corner nodes C1 through C4 surrounding a 3 by 3 discrete lattice with center intersection mark.</desc>
+
+          <!-- Outer archival frame -->
+          <rect class="outer-frame" x="44" y="44" width="232" height="232" rx="2"></rect>
+
+          <!-- 3x3 Discrete Lattice Cells -->
+          <rect class="lattice-cell" data-lattice-cell="-1,-1" x="68" y="68" width="60" height="60"></rect>
+          <rect class="lattice-cell" data-lattice-cell="0,-1"  x="130" y="68" width="60" height="60"></rect>
+          <rect class="lattice-cell" data-lattice-cell="1,-1"  x="192" y="68" width="60" height="60"></rect>
+
+          <rect class="lattice-cell" data-lattice-cell="-1,0"  x="68" y="130" width="60" height="60"></rect>
+          <rect class="lattice-cell" data-lattice-cell="0,0"   x="130" y="130" width="60" height="60"></rect>
+          <rect class="lattice-cell" data-lattice-cell="1,0"   x="192" y="130" width="60" height="60"></rect>
+
+          <rect class="lattice-cell" data-lattice-cell="-1,1"  x="68" y="192" width="60" height="60"></rect>
+          <rect class="lattice-cell" data-lattice-cell="0,1"   x="130" y="192" width="60" height="60"></rect>
+          <rect class="lattice-cell" data-lattice-cell="1,1"   x="192" y="192" width="60" height="60"></rect>
+
+          <!-- Hairline axes -->
+          <line class="grid-line" x1="160" y1="44" x2="160" y2="276"></line>
+          <line class="grid-line" x1="44" y1="160" x2="276" y2="160"></line>
+
+          <!-- Routing chords between active corners -->
+          <line class="chord-line" data-svg-chord="C1-C2" x1="44" y1="44" x2="276" y2="44"></line>
+          <line class="chord-line" data-svg-chord="C1-C3" x1="44" y1="44" x2="44" y2="276"></line>
+          <line class="chord-line" data-svg-chord="C1-C4" x1="44" y1="44" x2="276" y2="276"></line>
+          <line class="chord-line" data-svg-chord="C2-C3" x1="276" y1="44" x2="44" y2="276"></line>
+          <line class="chord-line" data-svg-chord="C2-C4" x1="276" y1="44" x2="276" y2="276"></line>
+          <line class="chord-line" data-svg-chord="C3-C4" x1="44" y1="276" x2="276" y2="276"></line>
+
+          <!-- Center symbol -->
+          <text id="svg-center-mark" class="center-mark" x="160" y="167" text-anchor="middle">RY</text>
+
+          <!-- Reading direction label -->
+          <text id="svg-dir-label" class="dir-label" x="160" y="28" text-anchor="middle">YETT →</text>
+
+          <!-- Corner nodes -->
+          <circle class="corner-dot is-active" data-svg-corner="C1" cx="44" cy="44" r="9"></circle>
+          <text class="corner-tag" x="22" y="34">C1</text>
+
+          <circle class="corner-dot" data-svg-corner="C2" cx="276" cy="44" r="9"></circle>
+          <text class="corner-tag" x="284" y="34">C2</text>
+
+          <circle class="corner-dot is-active" data-svg-corner="C3" cx="44" cy="276" r="9"></circle>
+          <text class="corner-tag" x="22" y="296">C3</text>
+
+          <circle class="corner-dot" data-svg-corner="C4" cx="276" cy="276" r="9"></circle>
+          <text class="corner-tag" x="284" y="296">C4</text>
+        </svg>
+      </div>
+
+      <div class="corner-grid" role="group" aria-label="Provisional corner toggles (use arrow keys to move, Enter or Space to toggle)">
+        <button type="button" id="corner-c1" class="corner-btn" data-corner="C1" aria-pressed="true">
+          <span class="c-code">C1 &middot; [SPEC PROPOSAL]</span>
+          <span class="c-name">Image</span>
+          <span class="c-hint">Spatial / visual form</span>
+        </button>
+        <button type="button" id="corner-c2" class="corner-btn" data-corner="C2" aria-pressed="false">
+          <span class="c-code">C2 &middot; [SPEC PROPOSAL]</span>
+          <span class="c-name">Numbers</span>
+          <span class="c-hint">Formal / discrete order</span>
+        </button>
+        <button type="button" id="corner-c3" class="corner-btn" data-corner="C3" aria-pressed="true">
+          <span class="c-code">C3 &middot; [SPEC PROPOSAL]</span>
+          <span class="c-name">Symbol</span>
+          <span class="c-hint">Intersection mark</span>
+        </button>
+        <button type="button" id="corner-c4" class="corner-btn" data-corner="C4" aria-pressed="false">
+          <span class="c-code">C4 &middot; [SPEC PROPOSAL]</span>
+          <span class="c-name">Wordplay</span>
+          <span class="c-hint">Routing between corners</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Right: Discrete Detent Controls + State Token Readout -->
+    <div class="ps-controls-card">
+      <div class="ps-card-head">
+        <h2>Discrete Detent Controls</h2>
+        <span class="badge badge-interpretation" data-epistemic="INTERPRETATION">INTERPRETATION</span>
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span id="epistemic-group-label">Epistemic routing</span>
+          <span class="control-sub">Never one rule</span>
+        </div>
+        <div class="detent-row" role="radiogroup" aria-labelledby="epistemic-group-label">
+          <button type="button" id="ep-both" class="detent-btn" role="radio" data-epistemic-choice="BOTH" aria-checked="true" tabindex="0">BOTH</button>
+          <button type="button" id="ep-either" class="detent-btn" role="radio" data-epistemic-choice="EITHER" aria-checked="false" tabindex="-1">EITHER</button>
+          <button type="button" id="ep-neither" class="detent-btn" role="radio" data-epistemic-choice="NEITHER" aria-checked="false" tabindex="-1">NEITHER</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span>Reading direction &amp; formal switches</span>
+          <span class="control-sub">Discrete toggles</span>
+        </div>
+        <div class="detent-row-2">
+          <button type="button" id="toggle-reversed" class="detent-btn" aria-pressed="false">Forward · YETT →</button>
+          <button type="button" id="toggle-gamma" class="detent-btn" aria-pressed="false">Register · y</button>
+        </div>
+        <div style="margin-top:0.5rem">
+          <button type="button" id="toggle-hinge" class="detent-btn" style="width:100%" aria-pressed="false">Hinge · resting</button>
+        </div>
+      </div>
+
+      <div class="readout-box" aria-label="Discrete state readout">
+        <dl class="readout-grid">
+          <div class="readout-item">
+            <dt>Active corners</dt>
+            <dd id="out-corners">C1 · C3 (2 of 4)</dd>
+          </div>
+          <div class="readout-item">
+            <dt>Lattice cell</dt>
+            <dd id="out-lattice">W · Mid-Left</dd>
+          </div>
+          <div class="readout-item">
+            <dt>Epistemic dial</dt>
+            <dd id="out-epistemic">BOTH</dd>
+          </div>
+          <div class="readout-item">
+            <dt>Formal switches</dt>
+            <dd id="out-register">YETT · y</dd>
+          </div>
+        </dl>
+
+        <div class="token-row">
+          <code id="out-token" class="token-code">RYTT1:1010:BOTH:0:0:0</code>
+          <div class="action-row">
+            <button type="button" id="btn-copy-link" class="action-btn">Copy state link</button>
+            <button type="button" id="btn-reset" class="action-btn">Reset</button>
+          </div>
+        </div>
+        <p id="ps-live-status" class="live-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Progressive Disclosure: Rich Optional Depth -->
+  <section class="ps-depth" aria-label="Optional reference depth">
+    <details class="ps-disclosure" id="depth-corners">
+      <summary>
+        <span>Corner &amp; Axis Mapping</span>
+        <span class="badge badge-spec" data-epistemic="SPEC_PROPOSAL">[SPEC PROPOSAL]</span>
+      </summary>
+      <div class="ps-disclosure-body">
+        <p>
+          <span class="badge badge-spec" data-epistemic="SPEC_PROPOSAL">[SPEC PROPOSAL]</span>
+          The four-corner assignment and 3&times;3 discrete lattice projection below are provisional engineering proposals awaiting confirmation by R.&thinsp;W. Yett. No corner label here is presented as canon.
+        </p>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th>Corner</th>
+              <th>Provisional label</th>
+              <th>Lattice anchor</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>C1</code></td>
+              <td>Image</td>
+              <td>Upper-Left (-1, -1)</td>
+              <td><span class="badge badge-spec" data-epistemic="SPEC_PROPOSAL">[SPEC PROPOSAL]</span></td>
+            </tr>
+            <tr>
+              <td><code>C2</code></td>
+              <td>Numbers</td>
+              <td>Upper-Right (+1, -1)</td>
+              <td><span class="badge badge-spec" data-epistemic="SPEC_PROPOSAL">[SPEC PROPOSAL]</span></td>
+            </tr>
+            <tr>
+              <td><code>C3</code></td>
+              <td>Symbol</td>
+              <td>Lower-Left (-1, +1)</td>
+              <td><span class="badge badge-spec" data-epistemic="SPEC_PROPOSAL">[SPEC PROPOSAL]</span></td>
+            </tr>
+            <tr>
+              <td><code>C4</code></td>
+              <td>Wordplay</td>
+              <td>Lower-Right (+1, +1)</td>
+              <td><span class="badge badge-spec" data-epistemic="SPEC_PROPOSAL">[SPEC PROPOSAL]</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="ps-disclosure" id="depth-interpretation">
+      <summary>
+        <span>Formal Material &amp; Wordplay Routing</span>
+        <span class="badge badge-interpretation" data-epistemic="INTERPRETATION">INTERPRETATION</span>
+      </summary>
+      <div class="ps-disclosure-body">
+        <p>
+          <span class="badge badge-interpretation" data-epistemic="INTERPRETATION">INTERPRETATION</span>
+          The switches on this instrument — reading direction (<code>YETT</code> / <code>TTEY</code>), the <code>γ ~ y</code> register, and the <code>yet</code> hinge, alongside radius <code>R</code> and <code>tt</code> / <code>t²</code> — are treated strictly as owner-authored formal material, never as historical etymology.
+        </p>
+        <p>
+          The epistemic dial (<code>BOTH</code>, <code>EITHER</code>, <code>NEITHER</code>) records how a reading routes between active corners without reducing meaning to a single rule or a continuous score. Every state is discrete and URL-addressable.
+        </p>
+      </div>
+    </details>
+
+    <details class="ps-disclosure" id="depth-provenance">
+      <summary>
+        <span>Provenance, Maxim Status &amp; State Token Grammar</span>
+        <span class="badge badge-verbatim" data-epistemic="VERBATIM">VERBATIM</span>
+      </summary>
+      <div class="ps-disclosure-body">
+        <p>
+          <span class="badge badge-verbatim" data-epistemic="VERBATIM">VERBATIM</span>
+          Verified owner-authored statement from <code>README.md</code> on <code>main</code>:
+        </p>
+        <blockquote class="verbatim-quote">
+          &ldquo;A formal, lossless, reversible grammar mapping language to radial glyph chords and dual-plane native tokens.&rdquo;
+        </blockquote>
+
+        <div class="open-slot" id="maxim-open-slot">
+          <span class="badge badge-open">[O] OPEN</span>
+          <strong>Perfect Square maxim wording &mdash; awaiting R.&thinsp;W. Yett confirmation.</strong>
+          No maxim text is claimed as <code>VERBATIM</code> here, and no maxim hash-lock is present or invented in this build.
+        </div>
+
+        <p>
+          <span class="badge badge-spec" data-epistemic="SPEC_PROPOSAL">[SPEC PROPOSAL]</span>
+          Discrete URL state token grammar:
+          <code>RYTT1:&lt;C1C2C3C4 bits&gt;:&lt;BOTH|EITHER|NEITHER&gt;:&lt;reversed&gt;:&lt;gammaRegister&gt;:&lt;yetHinge&gt;</code>.
+          Malformed tokens are rejected fail-closed and fall back to the default discrete state.
+        </p>
+      </div>
+    </details>
+  </section>
+</main>
+
+<footer class="ps-footer shell">
+  <span>RYTT Sovereign Semiotics &middot; Perfect Square Instrument</span>
+  <a href="/">Back to Home</a>
+</footer>
+
+<script src="/web/perfect-square.js" defer></script>
+</body>
+</html>
