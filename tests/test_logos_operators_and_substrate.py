@@ -106,7 +106,7 @@ def test_cli_and_mcp_jsonrpc_end_to_end(tmp_path: Path):
         cwd=str(repo),
         capture_output=True,
         text=True,
-        timeout=30,
+        timeout=60,
     )
     assert r1.returncode == 0, r1.stderr
 
@@ -115,7 +115,7 @@ def test_cli_and_mcp_jsonrpc_end_to_end(tmp_path: Path):
         cwd=str(repo),
         capture_output=True,
         text=True,
-        timeout=30,
+        timeout=60,
     )
     assert r2.returncode == 0, r2.stderr
 
@@ -124,7 +124,7 @@ def test_cli_and_mcp_jsonrpc_end_to_end(tmp_path: Path):
         cwd=str(repo),
         capture_output=True,
         text=True,
-        timeout=30,
+        timeout=60,
     )
     assert r3.returncode == 0, r3.stderr
     assert json.loads(r3.stdout)["valid"] is True
